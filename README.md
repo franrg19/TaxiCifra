@@ -2,7 +2,7 @@
 
 Aplicación web para que un taxista autónomo controle la economía de su negocio: gastos (tickets con OCR/IA), ingresos, kilometraje y dashboard de beneficio y coste por kilómetro.
 
-Proyecto Intermodular de DAM. La especificación completa está en [AGENTS.md](AGENTS.md).
+Proyecto Intermodular de DAM.
 
 ## Tecnologías
 
@@ -14,47 +14,39 @@ Proyecto Intermodular de DAM. La especificación completa está en [AGENTS.md](A
 
 ## Estado actual
 
-| Módulo | Backend | Frontend |
-| --- | --- | --- |
-| Autenticación (registro y login) | Hecho | Hecho |
-| Vehículos | Hecho | Hecho |
-| Tickets y OCR | Hecho (lectura de tickets con Claude; sin clave, OCR simulado) | Hecho |
-| Ingresos | Hecho | Hecho |
-| Kilometraje | Hecho | Hecho |
-| Dashboard | Hecho | Hecho |
-
 Endpoints disponibles (prefijo `/api/v1`):
 
-| Método | Ruta | Descripción | Requiere token |
-| --- | --- | --- | --- |
-| POST | `/auth/register` | Registrar un usuario | No |
-| POST | `/auth/login` | Iniciar sesión y obtener el token JWT | No |
-| GET | `/vehicles` | Listar los vehículos del usuario | Sí |
-| POST | `/vehicles` | Dar de alta un vehículo | Sí |
-| PUT | `/vehicles/{id}` | Editar un vehículo | Sí |
-| DELETE | `/vehicles/{id}` | Eliminar un vehículo | Sí |
-| GET | `/vehicles/{id}/odometer` | Listar las lecturas de km de un vehículo (paginado, la más reciente primero) | Sí |
-| POST | `/vehicles/{id}/odometer` | Registrar una lectura del cuentakilómetros (nunca por debajo de la anterior) | Sí |
-| DELETE | `/vehicles/{id}/odometer/{reading_id}` | Eliminar una lectura de km | Sí |
-| GET | `/tickets` | Listar tickets con filtros (fechas, categoría, estado, vehículo) y paginación | Sí |
-| POST | `/tickets` | Crear un ticket a mano (nace pendiente de revisión) | Sí |
-| POST | `/tickets/upload` | Crear un ticket a partir de su foto (JPG o PNG, máx. 5 MB), leída con OCR | Sí |
-| GET | `/tickets/{id}` | Consultar un ticket | Sí |
-| GET | `/tickets/{id}/image` | Ver la foto de un ticket (solo su dueño) | Sí |
-| PUT | `/tickets/{id}` | Editar un ticket (vuelve a pendiente de revisión) | Sí |
-| DELETE | `/tickets/{id}` | Eliminar un ticket | Sí |
-| POST | `/tickets/{id}/confirm` | Confirmar un ticket (campos completos y base + IVA = total, ±0,02 €) | Sí |
-| GET | `/incomes` | Listar ingresos con filtros (fechas, vehículo) y paginación | Sí |
-| POST | `/incomes` | Registrar un ingreso (fecha e importe obligatorios) | Sí |
-| PUT | `/incomes/{id}` | Editar un ingreso | Sí |
-| DELETE | `/incomes/{id}` | Eliminar un ingreso | Sí |
-| GET | `/dashboard/summary` | Resumen del periodo: gastos confirmados, ingresos, beneficio, nº de tickets, km y coste por km | Sí |
-| GET | `/dashboard/by-category` | Gasto confirmado por categoría en un periodo, de mayor a menor | Sí |
-| GET | `/dashboard/monthly` | Gastos, ingresos y beneficio de los 12 meses de un año (por defecto, el actual) | Sí |
+| Método | Ruta                                   | Descripción                                                                                                                    | Requiere token |
+| ------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------- |
+| POST   | `/auth/register`                       | Registrar un usuario                                                                                                           | No             |
+| POST   | `/auth/login`                          | Iniciar sesión y obtener el token JWT                                                                                          | No             |
+| GET    | `/vehicles`                            | Listar los vehículos del usuario                                                                                               | Sí             |
+| POST   | `/vehicles`                            | Dar de alta un vehículo                                                                                                        | Sí             |
+| PUT    | `/vehicles/{id}`                       | Editar un vehículo                                                                                                             | Sí             |
+| DELETE | `/vehicles/{id}`                       | Eliminar un vehículo                                                                                                           | Sí             |
+| GET    | `/vehicles/{id}/odometer`              | Listar las lecturas de km de un vehículo (paginado, la más reciente primero)                                                   | Sí             |
+| POST   | `/vehicles/{id}/odometer`              | Registrar una lectura del cuentakilómetros (nunca por debajo de la anterior)                                                   | Sí             |
+| DELETE | `/vehicles/{id}/odometer/{reading_id}` | Eliminar una lectura de km                                                                                                     | Sí             |
+| GET    | `/tickets`                             | Listar tickets con filtros (fechas, categoría, estado, vehículo) y paginación                                                  | Sí             |
+| POST   | `/tickets`                             | Crear un ticket a mano (nace pendiente de revisión)                                                                            | Sí             |
+| POST   | `/tickets/upload`                      | Crear un ticket a partir de su foto (JPG o PNG, máx. 5 MB), leída con OCR                                                      | Sí             |
+| GET    | `/tickets/{id}`                        | Consultar un ticket                                                                                                            | Sí             |
+| GET    | `/tickets/{id}/image`                  | Ver la foto de un ticket (solo su dueño)                                                                                       | Sí             |
+| PUT    | `/tickets/{id}`                        | Editar un ticket (vuelve a pendiente de revisión)                                                                              | Sí             |
+| DELETE | `/tickets/{id}`                        | Eliminar un ticket                                                                                                             | Sí             |
+| POST   | `/tickets/{id}/confirm`                | Confirmar un ticket (campos completos y base + IVA = total, ±0,02 €)                                                           | Sí             |
+| GET    | `/incomes`                             | Listar ingresos con filtros (fechas, vehículo, forma de pago) y paginación                                                     | Sí             |
+| POST   | `/incomes`                             | Registrar un ingreso (fecha, importe, vehículo y forma de pago obligatorios)                                                   | Sí             |
+| PUT    | `/incomes/{id}`                        | Editar un ingreso                                                                                                              | Sí             |
+| DELETE | `/incomes/{id}`                        | Eliminar un ingreso                                                                                                            | Sí             |
+| GET    | `/dashboard/summary`                   | Resumen del periodo: gastos confirmados, ingresos (con desglose tarjeta/efectivo), beneficio, nº de tickets, km y coste por km | Sí             |
+| GET    | `/dashboard/by-category`               | Gasto confirmado por categoría en un periodo, de mayor a menor                                                                 | Sí             |
+| GET    | `/dashboard/monthly`                   | Gastos, ingresos y beneficio de los 12 meses de un año (por defecto, el actual)                                                | Sí             |
 
 ## Requisitos
 
 - Docker y Docker Compose
+- Node.js 20 o superior (probado con Node 24)
 
 ## Arrancar en local
 
@@ -140,26 +132,3 @@ backend/
 │   └── db/            # conexión y migraciones de Alembic
 └── tests/
 ```
-
-## Comandos útiles
-
-```bash
-docker compose exec backend pytest                                 # tests
-docker compose exec backend ruff check .                           # linter
-docker compose exec backend ruff format .                          # formateo
-docker compose exec backend alembic revision --autogenerate -m "…" # nueva migración
-docker compose down                                                # parar (conserva datos)
-docker compose down -v                                             # parar y BORRAR datos
-```
-
-## Entorno local para el editor (opcional)
-
-Todo se ejecuta en Docker. El venv solo sirve para que el editor reconozca las librerías (autocompletado, sin imports en rojo).
-
-```bash
-py -3.12 -m venv backend/.venv
-backend/.venv/Scripts/python -m pip install -r backend/requirements-dev.txt
-```
-
-En VS Code: `Ctrl+Shift+P` → "Python: Select Interpreter" → `backend\.venv\Scripts\python.exe`.
-Para activarlo a mano: `backend\.venv\Scripts\activate` (salir con `deactivate`).
